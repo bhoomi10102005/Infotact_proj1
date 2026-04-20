@@ -1,0 +1,61 @@
+department,feature,weight
+Electricity,electricity,6.062326
+Electricity,power,5.08181
+Electricity,electric,4.648193
+Electricity,safer team,3.914652
+Electricity,bijli,3.306806
+Electricity,team,3.196624
+Electricity,electricity connection,2.82984
+Electricity,transformer,2.788374
+Electricity,street light,2.773805
+Electricity,meter,2.747543
+Electricity,pole,2.675222
+Electricity,mein bijli,2.668488
+Roads,repair,6.827908
+Roads,road,6.672401
+Roads,pothole,3.450925
+Roads,safer great,3.370454
+Roads,great service,3.370454
+Roads,surface,3.032013
+Roads,pedestrian,2.895274
+Roads,near,2.771115
+Roads,traffic,2.621637
+Roads,great,2.522521
+Roads,vehicle,2.442236
+Roads,road inspection,2.363072
+Sanitation,garbage,6.8042
+Sanitation,collection,3.881602
+Sanitation,garbage collection,3.622493
+Sanitation,drain,3.427383
+Sanitation,sweep,3.053666
+Sanitation,street sweep,3.053666
+Sanitation,sanitation,3.004044
+Sanitation,clean,2.771548
+Sanitation,drain inspection,2.71306
+Sanitation,area monsoon,2.710563
+Sanitation,bin,2.686409
+Sanitation,safai,2.685749
+Transport,bus,9.783233
+Transport,route,5.730813
+Transport,brt,4.32427
+Transport,stop,4.121297
+Transport,commuter,3.928793
+Transport,service,3.707339
+Transport,passenger,3.456511
+Transport,bus service,2.92911
+Transport,driver,2.665787
+Transport,pass,2.546142
+Transport,depot,2.472822
+Transport,rickshaw,2.354919
+Water,water,12.671976
+Water,supply,5.113774
+Water,paani,4.116336
+Water,pipeline,3.970956
+Water,mein paani,3.685791
+Water,water supply,3.480536
+Water,water connection,3.422172
+Water,pressure,2.918848
+Water,new water,2.700293
+Water,connection,2.216844
+Water,water meter,2.21054
+Water,water pipeline,2.02731

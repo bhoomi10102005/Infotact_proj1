@@ -1,0 +1,5 @@
+model_name,display_name,preference_rank,cv_accuracy_mean,cv_accuracy_std,cv_f1_macro_mean,cv_f1_macro_std,cv_f1_weighted_mean,cv_f1_weighted_std
+logreg_word,TF-IDF Word (1-2 grams) + Logistic Regression,1,1.0,0.0,1.0,0.0,1.0,0.0
+svm_word,TF-IDF Word (1-2 grams) + Linear SVM,2,1.0,0.0,1.0,0.0,1.0,0.0
+nb_word,TF-IDF Word (1-2 grams) + Multinomial Naive Bayes,3,1.0,0.0,1.0,0.0,1.0,0.0
+logreg_char,TF-IDF Char (3-5 grams) + Logistic Regression,4,1.0,0.0,1.0,0.0,1.0,0.0

@@ -1,0 +1,23 @@
+{
+  "best_model_name": "logreg_word",
+  "best_model_display_name": "TF-IDF Word (1-2 grams) + Logistic Regression",
+  "trained_at_utc": "2026-04-20T08:04:41.733492+00:00",
+  "input_feature": "clean_text",
+  "target": "department",
+  "deduplicated_on": [
+    "text",
+    "department"
+  ],
+  "grouped_split_column": "text",
+  "dataset_rows_raw": 100000,
+  "dataset_rows_deduplicated": 21666,
+  "train_rows": 17332,
+  "test_rows": 4334,
+  "department_labels": [
+    "Electricity",
+    "Roads",
+    "Sanitation",
+    "Transport",
+    "Water"
+  ]
+}
