@@ -13,6 +13,13 @@ from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RAW_DATA_PATH = PROJECT_ROOT / "real_grievance_v2.csv"
 PROCESSED_DATA_PATH = PROJECT_ROOT / "data" / "processed" / "grievances_week1_cleaned.csv"
+SENTIMENT_DISPLAY_ORDER = ["Critical", "Negative", "Neutral", "Positive"]
+SENTIMENT_LABEL_MAP = {
+    "Critical": -2,
+    "Negative": -1,
+    "Neutral": 0,
+    "Positive": 1,
+}
 
 NEGATIONS = {"no", "not", "never", "nor", "cannot", "can't", "won't"}
 DOMAIN_STOPWORDS = {
@@ -139,4 +146,18 @@ def load_department_training_frame(processed_path: Path | None = None, deduplica
     training_df["text"] = training_df["text"].astype(str)
     training_df["clean_text"] = training_df["clean_text"].astype(str)
     training_df["department"] = training_df["department"].astype(str)
+    return training_df
+
+
+def load_sentiment_training_frame(processed_path: Path | None = None, deduplicate: bool = True) -> pd.DataFrame:
+    df = load_processed_grievances(processed_path)
+    training_df = df.loc[:, ["text", "clean_text", "sentiment_text", "sentiment_label"]].dropna().copy()
+
+    if deduplicate:
+        training_df = training_df.drop_duplicates(subset=["text", "sentiment_text"]).reset_index(drop=True)
+
+    training_df["text"] = training_df["text"].astype(str)
+    training_df["clean_text"] = training_df["clean_text"].astype(str)
+    training_df["sentiment_text"] = training_df["sentiment_text"].astype(str)
+    training_df["sentiment_label"] = training_df["sentiment_label"].astype(int)
     return training_df

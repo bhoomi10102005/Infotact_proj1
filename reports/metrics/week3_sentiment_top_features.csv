@@ -1,0 +1,49 @@
+sentiment,feature,weight
+Critical,day,2.867589
+Critical,need,2.786325
+Critical,action,2.702464
+Critical,entire,2.63928
+Critical,emergency,2.618209
+Critical,police,2.529417
+Critical,immediately,2.43267
+Critical,vehicle,2.424842
+Critical,caus,2.41075
+Critical,completely,2.404081
+Critical,health,2.270708
+Critical,multiple,2.25468
+Negative,not,4.40561
+Negative,month,3.49381
+Negative,week,3.483342
+Negative,pend,3.026269
+Negative,notice,2.498474
+Negative,poor,2.397629
+Negative,minute,2.243851
+Negative,dangerously,2.23891
+Negative,get,2.139427
+Negative,wall,2.101032
+Negative,night,2.09654
+Negative,pm,2.061979
+Neutral,request,11.0516
+Neutral,schedule,4.006947
+Neutral,enquiry,3.811284
+Neutral,request new,2.68649
+Neutral,statu,2.62074
+Neutral,installation,2.539365
+Neutral,safety,2.484986
+Neutral,widen,2.471438
+Neutral,road widen,2.471438
+Neutral,need near,2.416875
+Neutral,zaroorat hai,2.414214
+Neutral,ki zaroorat,2.414214
+Positive,excellent,4.268327
+Positive,good,3.991074
+Positive,improv,3.725739
+Positive,new,3.379333
+Positive,work,3.177392
+Positive,quick,3.078416
+Positive,appreciate,2.999866
+Positive,team,2.987876
+Positive,corporation,2.821592
+Positive,convenient,2.814409
+Positive,great,2.7832
+Positive,response,2.711213
