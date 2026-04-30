@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import sys
+import tempfile
 from datetime import datetime
 from pathlib import Path
 from textwrap import dedent
@@ -22,8 +24,6 @@ from src.train_sentiment import run_training_pipeline  # noqa: E402
 NOTEBOOK_PATH = ROOT / "week3_sentiment_modeling.ipynb"
 SUMMARY_PATH = DOCS_DIR / "week3_summary.md"
 METRICS_PATH = DOCS_DIR / "week3_metrics.json"
-JUPYTER_RUNTIME_DIR = ROOT / ".jupyter_runtime"
-IPYTHON_DIR = ROOT / ".ipython"
 
 
 def build_notebook() -> nbf.NotebookNode:
@@ -339,6 +339,9 @@ def execute_notebook() -> None:
         notebook = nbf.read(file, as_version=4)
 
     if os.name == "nt":
+        if hasattr(asyncio, "WindowsSelectorEventLoopPolicy"):
+            asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+
         import jupyter_core.paths as jupyter_paths
 
         # OneDrive-backed folders can reject Windows ACL updates during automated kernel startup.
@@ -419,15 +422,28 @@ def main() -> None:
     METRICS_DIR.mkdir(parents=True, exist_ok=True)
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
-    JUPYTER_RUNTIME_DIR.mkdir(parents=True, exist_ok=True)
-    IPYTHON_DIR.mkdir(parents=True, exist_ok=True)
-
-    os.environ["JUPYTER_RUNTIME_DIR"] = str(JUPYTER_RUNTIME_DIR)
-    os.environ["IPYTHONDIR"] = str(IPYTHON_DIR)
 
     run_training_pipeline()
     write_notebook()
-    execute_notebook()
+    previous_runtime_dir = os.environ.get("JUPYTER_RUNTIME_DIR")
+    previous_ipython_dir = os.environ.get("IPYTHONDIR")
+    with tempfile.TemporaryDirectory(prefix="week3_jupyter_runtime_") as runtime_dir, tempfile.TemporaryDirectory(
+        prefix="week3_ipython_"
+    ) as ipython_dir:
+        os.environ["JUPYTER_RUNTIME_DIR"] = runtime_dir
+        os.environ["IPYTHONDIR"] = ipython_dir
+        try:
+            execute_notebook()
+        finally:
+            if previous_runtime_dir is None:
+                os.environ.pop("JUPYTER_RUNTIME_DIR", None)
+            else:
+                os.environ["JUPYTER_RUNTIME_DIR"] = previous_runtime_dir
+
+            if previous_ipython_dir is None:
+                os.environ.pop("IPYTHONDIR", None)
+            else:
+                os.environ["IPYTHONDIR"] = previous_ipython_dir
     write_summary()
 
     print(f"Notebook written and executed: {NOTEBOOK_PATH}")
