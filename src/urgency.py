@@ -21,7 +21,21 @@ QUEUE_THRESHOLDS = {
     "high": 50,
     "immediate": 75,
 }
-
+HAZARD_PATTERNS: tuple[tuple[str, str, int], ...] = (
+    ("life_or_death", r"\blife[\s-]+or[\s-]+death\b", 25),
+    ("fire", r"\bfire\b", 20),
+    ("blast", r"\bblast(?:ed)?\b", 18),
+    ("electric_shock", r"\belectric(?:al)? shock\b|\belectrocution\b|\bshock\b", 18),
+    ("collapsed", r"\bcollaps(?:e|ed|ing)\b", 18),
+    ("accident", r"\baccident\b|\bcrash\b", 16),
+    ("ambulance", r"\bambulance\b", 16),
+    ("emergency", r"\bemergency\b", 15),
+    ("flood", r"\bflood(?:ing)?\b", 14),
+    ("unsafe", r"\bunsafe\b|\bdanger(?:ous)?\b|\bhazard\b", 14),
+    ("sparking", r"\bspark(?:ing|s)?\b|\bshort circuit\b", 12),
+    ("urgent", r"\burgent(?:ly)?\b|\bimmediately\b", 10),
+    ("dengue", r"\bdengue\b|\bmosquito(?:es)? breeding\b", 10),
+)
 MAX_HAZARD_BOOST = 30
 
 
