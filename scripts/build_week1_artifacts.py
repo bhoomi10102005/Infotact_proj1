@@ -45,42 +45,7 @@ def build_notebook() -> nbf.NotebookNode:
         )
     )
 
-    cells.append(
-        nbf.v4.new_code_cell(
-            dedent(
-                """
-                from pathlib import Path
-                import json
-                import re
 
-                import matplotlib.pyplot as plt
-                import pandas as pd
-                import seaborn as sns
-                from IPython.display import Markdown, display
-                from sklearn.feature_extraction.text import CountVectorizer, ENGLISH_STOP_WORDS
-                from wordcloud import WordCloud
-
-                from nltk.tokenize import RegexpTokenizer
-                from nltk.stem import WordNetLemmatizer
-                import nltk
-
-                pd.options.display.max_colwidth = 140
-                sns.set_theme(style="whitegrid")
-                plt.rcParams["figure.figsize"] = (12, 6)
-                plt.rcParams["axes.titlesize"] = 12
-
-                ROOT = Path.cwd()
-                FIG_DIR = ROOT / "reports" / "figures"
-                PROCESSED_DIR = ROOT / "data" / "processed"
-                DOCS_DIR = ROOT / "docs"
-
-                FIG_DIR.mkdir(parents=True, exist_ok=True)
-                PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
-                DOCS_DIR.mkdir(parents=True, exist_ok=True)
-                """
-            ).strip()
-        )
-    )
 
     cells.append(
         nbf.v4.new_markdown_cell(
