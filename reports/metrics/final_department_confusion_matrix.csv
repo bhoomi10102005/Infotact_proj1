@@ -1,0 +1,6 @@
+actual,Electricity,Roads,Sanitation,Transport,Water
+Electricity,760,0,0,0,0
+Roads,0,1193,0,0,0
+Sanitation,0,0,832,0,0
+Transport,0,0,0,701,0
+Water,0,0,0,0,848

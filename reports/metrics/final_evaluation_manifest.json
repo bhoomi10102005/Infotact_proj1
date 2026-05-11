@@ -1,0 +1,61 @@
+{
+  "generated_at_utc": "2026-05-11T07:52:48.604474+00:00",
+  "source_metrics": {
+    "department": {
+      "best_model": "TF-IDF Word (1-2 grams) + Logistic Regression",
+      "test_accuracy": 1.0,
+      "test_f1_macro": 1.0,
+      "test_f1_weighted": 1.0,
+      "misclassified_rows": 0
+    },
+    "sentiment": {
+      "best_model": "TF-IDF Word (1-2 grams) + Logistic Regression",
+      "test_accuracy": 1.0,
+      "test_f1_macro": 1.0,
+      "test_f1_weighted": 1.0,
+      "critical_recall": 1.0,
+      "critical_false_negative_rows": 0
+    }
+  },
+  "final_artifacts": {
+    "department_classification_report": "C:\\Users\\jains\\OneDrive\\Desktop\\infotact\\Infotact_proj1\\reports\\metrics\\final_department_classification_report.csv",
+    "department_confusion_matrix_csv": "C:\\Users\\jains\\OneDrive\\Desktop\\infotact\\Infotact_proj1\\reports\\metrics\\final_department_confusion_matrix.csv",
+    "department_confusion_matrix_figure": "C:\\Users\\jains\\OneDrive\\Desktop\\infotact\\Infotact_proj1\\reports\\figures\\week2_department_confusion_matrix.png",
+    "sentiment_classification_report": "C:\\Users\\jains\\OneDrive\\Desktop\\infotact\\Infotact_proj1\\reports\\metrics\\final_sentiment_classification_report.csv",
+    "sentiment_confusion_matrix_csv": "C:\\Users\\jains\\OneDrive\\Desktop\\infotact\\Infotact_proj1\\reports\\metrics\\final_sentiment_confusion_matrix.csv",
+    "sentiment_confusion_matrix_figure": "C:\\Users\\jains\\OneDrive\\Desktop\\infotact\\Infotact_proj1\\reports\\figures\\week3_sentiment_confusion_matrix.png",
+    "sample_predictions": "C:\\Users\\jains\\OneDrive\\Desktop\\infotact\\Infotact_proj1\\reports\\metrics\\final_sample_predictions.csv",
+    "model_limitations": "C:\\Users\\jains\\OneDrive\\Desktop\\infotact\\Infotact_proj1\\reports\\metrics\\final_model_limitations.md"
+  },
+  "artifact_shapes": {
+    "department_report_rows": 8,
+    "sentiment_report_rows": 7,
+    "department_confusion_shape": [
+      5,
+      5
+    ],
+    "sentiment_confusion_shape": [
+      4,
+      4
+    ],
+    "sample_prediction_rows": 5
+  },
+  "limitations": [
+    {
+      "name": "Duplicate complaint text risk",
+      "description": "The dataset contains many repeated complaint texts. Grouped splitting reduces direct train/test leakage, but repeated templated language can still make validation scores look stronger than real-world performance."
+    },
+    {
+      "name": "Templated dataset risk",
+      "description": "The complaints are highly structured and department-specific. Accuracy on messy, multilingual, incomplete, or unusually phrased citizen complaints may be lower than the saved metrics."
+    },
+    {
+      "name": "Noisy priority labels",
+      "description": "The same complaint text can appear with different priority values, so priority is not treated as a clean supervised target in the final package."
+    },
+    {
+      "name": "Urgency is decision support",
+      "description": "The urgency score combines sentiment probabilities with hazard-keyword boosts. It is useful for triage support, but it is not a verified emergency detector or a replacement for official review."
+    }
+  ]
+}

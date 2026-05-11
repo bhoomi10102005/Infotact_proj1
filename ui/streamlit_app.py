@@ -128,7 +128,6 @@ def render_app() -> None:
     _initialize_state()
 
     st.title(APP_TITLE)
-    st.caption("Local demo using the saved Week 2 and Week 3 models.")
 
     api_url = os.getenv("API_URL")
     if api_url:
