@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+pydantic
+streamlit
+pandas
+scikit-learn
+nltk
+joblib
+matplotlib
+seaborn
+wordcloud
+nbformat
+nbconvert
+ipykernel
+ipython
+httpx
