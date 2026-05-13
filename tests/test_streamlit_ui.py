@@ -4,6 +4,7 @@ import unittest
 
 import pandas as pd
 
+from src.inference import predict_complaint
 import ui.streamlit_app as streamlit_app
 
 
@@ -16,11 +17,16 @@ class TestStreamlitUISmoke(unittest.TestCase):
     def test_streamlit_app_has_demo_examples(self) -> None:
         self.assertGreaterEqual(len(streamlit_app.EXAMPLE_COMPLAINTS), 3)
         self.assertLessEqual(len(streamlit_app.EXAMPLE_COMPLAINTS), 5)
-        self.assertIn("Emergency", streamlit_app.EXAMPLE_COMPLAINTS)
+        self.assertIn("Electricity", streamlit_app.EXAMPLE_COMPLAINTS)
+        self.assertNotIn("Emergency", streamlit_app.EXAMPLE_COMPLAINTS)
         for label, complaint in streamlit_app.EXAMPLE_COMPLAINTS.items():
             with self.subTest(label=label):
                 self.assertIsInstance(complaint, str)
                 self.assertGreater(len(complaint.strip()), 20)
+
+    def test_electricity_example_predicts_electricity_department(self) -> None:
+        prediction = predict_complaint(streamlit_app.EXAMPLE_COMPLAINTS["Electricity"])
+        self.assertEqual(prediction["predicted_department"], "Electricity")
 
     def test_queue_styles_cover_high_priority_queues(self) -> None:
         self.assertIn("high", streamlit_app.QUEUE_STYLES)

@@ -23,7 +23,7 @@ EXAMPLE_COMPLAINTS = {
     "Sanitation": "Garbage has not been collected near the market for 3 days and the smell is becoming unbearable.",
     "Roads": "The main road has deep potholes near the school and vehicles are slipping during peak hours.",
     "Transport": "Bus service is unavailable after 10 PM in our area and commuters are stranded every night.",
-    "Emergency": (
+    "Electricity": (
         "Power outage and electric wires are sparking near the junction. "
         "Residents report fire risk and need emergency repair."
     ),
